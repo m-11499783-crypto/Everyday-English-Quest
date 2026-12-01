@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everyday English Quest: Form 5 Level-Up Adventure</title>
+  <style>
+    :root {
+      /* Level-Up Adventure Theme Palette */
+      --bg-sky: #f4f7fb;
+      --bg-parchment: #fdfcf8;
+      --card-bg: #ffffff;
+
+      --royal-indigo: #4338ca;
+      --indigo-soft: #e0e7ff;
+      --indigo-border: #c7d2fe;
+
+      --emerald-xp: #10b981;
+      --emerald-soft: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --emerald-dark: #065f46;
+
+      --gold-quest: #f59e0b;
+      --gold-soft: #fef3c7;
+      --gold-border: #fcd34d;
+      --gold-dark: #92400e;
+
+      --crimson-soft: #ffe4e6;
+      --crimson-border: #fda4af;
+      --crimson-dark: #9f1239;
+
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --shadow-quest: 0 12px 30px rgba(30, 41, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-sky);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(224, 231, 255, 0.75) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(254, 243, 199, 0.7) 0px, transparent 45%),
+        radial-gradient(at 85% 90%, rgba(209, 250, 229, 0.75) 0px, transparent 50%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 850px;
+      background: var(--card-bg);
+      border: 2px solid #cbd5e1;
+      border-radius: 28px;
+      box-shadow: var(--shadow-quest);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Decorative Adventure Banner Strip */
+    .adventure-ribbon {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #4f46e5, #10b981, #f59e0b, #4f46e5);
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .screen {
+      display: none;
+      animation: questAppear 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes questAppear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Level-Up Toast Banner */
+    .levelup-toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .levelup-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Badges */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: var(--royal-indigo);
+      border: 1.5px solid var(--indigo-border);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1.5px solid var(--emerald-border);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1.5px solid var(--gold-border);
+    }
+
+    /* Hero / Start Screen */
+    .hero-box {
+      text-align: center;
+      padding: 8px 0 20px;
+    }
+
+    .emblem-shield {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4f46e5, #10b981);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+    }
+
+    .hero-box h1 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      line-height: 1.55;
+    }
+
+    .rank-tiers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tier-chip {
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--gold-border);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    /* Login Box */
+    .login-card {
+      background: linear-gradient(145deg, #eef2ff 0%, #f0fdf4 100%);
+      border: 2px solid var(--indigo-border);
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .login-card h2 {
+      font-size: 1.12rem;
+      color: #1e1b4b;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #312e81;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.96rem;
+      outline: none;
+      background: #ffffff;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--royal-indigo);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    .btn {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-adventure {
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-adventure:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-next {
+      width: 100%;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    /* RPG HUD & Level Bar */
+    .rpg-hud {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .level-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .level-badge-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .level-details span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .level-details strong {
+      font-size: 0.96rem;
+      color: #1e1b4b;
+    }
+
+    .hud-stat {
+      text-align: center;
+    }
+
+    .hud-stat span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .hud-stat strong {
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    /* Adventure Stage Map Trail (20 Nodes) */
+    .map-trail-card {
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .stage-nodes {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 4px;
+    }
+
+    .node-dot {
+      height: 12px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      transition: all 0.25s ease;
+    }
+
+    .node-dot.done-ok {
+      background: var(--emerald-xp);
+    }
+
+    .node-dot.done-fail {
+      background: #fb7185;
+    }
+
+    .node-dot.current {
+      background: var(--gold-quest);
+      transform: scaleY(1.25);
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+    }
+
+    /* Task Card */
+    .task-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .stimulus-box {
+      background: #eef2ff;
+      border: 1.5px solid var(--indigo-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .stimulus-box.listening-stage {
+      background: #ecfdf5;
+      border-color: var(--emerald-border);
+    }
+
+    .stimulus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--royal-indigo);
+    }
+
+    .stimulus-box.listening-stage .stimulus-header {
+      color: var(--emerald-dark);
+    }
+
+    .reading-passage {
+      background: #ffffff;
+      border: 1px solid var(--indigo-border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: #0f172a;
+    }
+
+    /* Audio Player */
+    .audio-player-card {
+      background: #ffffff;
+      border: 1.5px solid var(--emerald-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audio-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .audio-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-audio-play {
+      background: var(--emerald-xp);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-audio-play:hover {
+      background: #059669;
+    }
+
+    .btn-audio-speed {
+      background: #f8fafc;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .voice-pill {
+      background: var(--indigo-soft);
+      color: var(--royal-indigo);
+      border: 1px solid var(--indigo-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .waveform span {
+      display: block;
+      width: 3px;
+      height: 6px;
+      background: var(--emerald-xp);
+      border-radius: 99px;
+    }
+
+    .waveform.playing span {
+      animation: wavePulse 0.7s infinite ease-in-out;
+    }
+    .waveform.playing span:nth-child(2) { animation-delay: 0.15s; }
+    .waveform.playing span:nth-child(3) { animation-delay: 0.3s; }
+    .waveform.playing span:nth-child(4) { animation-delay: 0.1s; }
+    .waveform.playing span:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    .transcript-box {
+      display: none;
+      background: #f8fafc;
+      border-left: 4px solid var(--emerald-xp);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .transcript-box.visible {
+      display: block;
+    }
+
+    /* Question & Choices */
+    .question-prompt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--royal-indigo);
+      background: #eef2ff;
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .option-btn.wrong-attempt {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson-dark);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .option-btn.correct-answer {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-xp);
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+      animation: questAppear 0.25s ease;
+    }
+
+    .feedback-retry {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      color: var(--gold-dark);
+    }
+
+    .feedback-correct {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+
+    .feedback-wrong {
+      background: var(--crimson-soft);
+      border: 1.5px solid var(--crimson-border);
+      color: var(--crimson-dark);
+    }
+
+    /* Adventure Champions Podium */
+    .leaderboard-section {
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 22px;
+    }
+
+    .leaderboard-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin-bottom: 18px;
+    }
+
+    .podium-container {
+      display: grid;
+      grid-template-columns: 1fr 1.14fr 1fr;
+      align-items: end;
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      padding-top: 8px;
+    }
+
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .podium-avatar {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .podium-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #0f172a;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .podium-class {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--royal-indigo);
+      background: var(--indigo-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin: 3px 0 5px;
+    }
+
+    .podium-score {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-bottom: 6px;
+    }
+
+    .podium-block {
+      width: 100%;
+      border-radius: 14px 14px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    }
+
+    .podium-1 .podium-block {
+      height: 108px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      font-size: 1.45rem;
+    }
+
+    .podium-2 .podium-block {
+      height: 82px;
+      background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+      font-size: 1.25rem;
+    }
+
+    .podium-3 .podium-block {
+      height: 64px;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      font-size: 1.15rem;
+    }
+
+    .podium-you-tag {
+      background: var(--gold-quest);
+      color: #ffffff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .rank-table th, .rank-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.92rem;
+    }
+
+    .rank-table th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .rank-table tr.highlight-row {
+      background: #ecfdf5;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .summary-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--royal-indigo);
+    }
+
+    .summary-card span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .rpg-hud { grid-template-columns: 1fr; text-align: center; }
+      .level-box { justify-content: center; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Level-Up Popup Notification -->
+  <div id="levelup-toast" class="levelup-toast">
+    <span>⚡ LEVEL UP!</span>
+    <span id="levelup-text">You reached Lv.2 Street Scout!</span>
+  </div>
+
+  <div class="app-shell">
+    <div class="adventure-ribbon"></div>
+
+    <!-- ==================== START SCREEN ==================== -->
+    <div id="start-screen" class="screen active">
+      <div class="top-bar">
+        <div class="badge-group">
+          <span class="badge badge-indigo">🛡️ Form 5 English (SPM)</span>
+          <span class="badge badge-emerald">📖 Reading & 🎧 Listening</span>
+        </div>
+        <span class="badge badge-gold">⚔️ 20-Stage Adventure</span>
+      </div>
+
+      <div class="hero-box">
+        <div class="emblem-shield">🗺️</div>
+        <h1>Everyday English Quest</h1>
+        <p>Embark on a 20-stage daily life adventure! Earn XP, level up your adventurer rank, and conquer both Reading and Listening quests with <strong>2 attempts per stage</strong>.</p>
+
+        <div class="rank-tiers">
+          <span class="tier-chip">🌱 Lv.1 Novice Explorer</span>
+          <span class="tier-chip">🧭 Lv.2 Street Scout</span>
+          <span class="tier-chip">🛡️ Lv.3 Town Pathfinder</span>
+          <span class="tier-chip">⚔️ Lv.4 Quest Ranger</span>
+          <span class="tier-chip">👑 Lv.5 Grand Legend</span>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <h2>⚔️ Create Your Adventurer Profile</h2>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="username-input">Adventurer Username</label>
+            <input type="text" id="username-input" placeholder="e.g., Aiman_Hero" maxlength="20" />
+          </div>
+          <div class="field-group">
+            <label for="class-select">Form 5 Guild (Class)</label>
+            <select id="class-select" onchange="toggleCustomClass()">
+              <option value="5 Amanah">5 Amanah</option>
+              <option value="5 Bestari">5 Bestari</option>
+              <option value="5 Cekal">5 Cekal</option>
+              <option value="5 Dedikasi">5 Dedikasi</option>
+              <option value="5 Efisien">5 Efisien</option>
+              <option value="CUSTOM">Other Class...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" id="custom-class-group" style="display: none; margin-bottom: 14px;">
+          <label for="custom-class-input">Enter Your Form 5 Class</label>
+          <input type="text" id="custom-class-input" placeholder="e.g., 5 Sains 1" maxlength="18" />
+        </div>
+
+        <button class="btn btn-adventure" onclick="startGame()">Begin Level-Up Adventure 🚀</button>
+      </div>
+
+      <!-- Start Screen Champions Podium -->
+      <div class="leaderboard-section">
+        <div class="leaderboard-title">🏆 Hall of Fame: Excited Form 5 Adventurers</div>
+        <div id="start-podium" class="podium-container"></div>
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Adventurer</th>
+              <th>Class</th>
+              <th>Stages</th>
+              <th>XP Score</th>
+            </tr>
+          </thead>
+          <tbody id="start-rank-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <div id="game-screen" class="screen">
+      <div class="top-bar">
+        <div class="badge-group">
+          <span id="skill-badge" class="badge badge-indigo">📖 Reading Stage</span>
+          <span id="type-badge" class="badge badge-gold">Multiple Choice</span>
+        </div>
+        <span class="badge badge-emerald" id="player-identity-badge">🛡️ Player • 5 Amanah</span>
+      </div>
+
+      <!-- RPG Level & Attempts HUD -->
+      <div class="rpg-hud">
+        <div class="level-box">
+          <div class="level-badge-circle" id="hud-level-num">Lv.1</div>
+          <div class="level-details">
+            <span>Adventurer Rank</span>
+            <strong id="hud-level-title">Novice Explorer</strong>
+          </div>
+        </div>
+        <div class="hud-stat">
+          <span>Lives / Attempts</span>
+          <strong id="hud-attempts">❤️❤️ (2)</strong>
+        </div>
+        <div class="hud-stat">
+          <span>Total XP</span>
+          <strong id="hud-score">0 XP</strong>
+        </div>
+      </div>
+
+      <!-- 20-Stage Adventure Map Trail -->
+      <div class="map-trail-card">
+        <div class="map-header">
+          <span id="stage-zone-label">🗺️ Zone 1: Reading Trail (Stages 1–10)</span>
+          <span id="stage-counter">Stage 1 / 20</span>
+        </div>
+        <div class="stage-nodes" id="stage-nodes"></div>
+      </div>
+
+      <!-- Stage Challenge Card -->
+      <div class="task-card">
+        <div id="stimulus-box" class="stimulus-box">
+          <div class="stimulus-header">
+            <span id="stimulus-title">📜 School Notice</span>
+            <span>Daily Life Quest</span>
+          </div>
+
+          <!-- Reading Passage -->
+          <div id="reading-container" class="reading-passage"></div>
+
+          <!-- Listening Audio Player -->
+          <div id="listening-container" class="audio-player-card" style="display: none;">
+            <div class="audio-main-row">
+              <div class="audio-left">
+                <button class="btn-audio-play" id="play-audio-btn" onclick="playTaskAudio()">🔊 Play Audio</button>
+                <div class="waveform" id="audio-waveform">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button class="btn-audio-speed" id="speed-btn" onclick="toggleAudioSpeed()">1.0x</button>
+              </div>
+              <span class="voice-pill" id="voice-cast-label">🎙️ Mixed Voices</span>
+            </div>
+            <p style="font-size: 0.84rem; color: #065f46;">Listen closely to the speakers! Replay anytime before locking in your answer.</p>
+            <div id="transcript-box" class="transcript-box"></div>
+          </div>
+        </div>
+
+        <!-- Question & Options -->
+        <div class="question-prompt" id="question-text"></div>
+        <div class="options-list" id="options-grid"></div>
+
+        <!-- Instant Feedback -->
+        <div id="feedback-banner" class="feedback-banner"></div>
+
+        <!-- Next Stage Button -->
+        <button id="next-btn" class="btn btn-next" style="display: none;" onclick="nextTask()">
+          Advance to Next Stage ⚔️➡️
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== RESULTS & PODIUM SCREEN ==================== -->
+    <div id="result-screen" class="screen">
+      <div class="hero-box">
+        <span class="badge badge-gold">🏆 Adventure Completed!</span>
+        <h1 id="result-headline" style="margin-top: 10px;">Quest Conquered!</h1>
+        <p id="result-subtext">You completed all 20 daily-life stages! Check your final Adventurer Level and Podium Rank.</p>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <strong id="final-score">0 XP</strong>
+            <span>Total XP Earned</span>
+          </div>
+          <div class="summary-card">
+            <strong id="final-level">Lv.1</strong>
+            <span id="final-rank-title">Novice Explorer</span>
+          </div>
+          <div class="summary-card">
+            <strong id="final-rank">#1</strong>
+            <span>Overall Leaderboard</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaderboard-section">
+        <div class="leaderboard-title">🏆 Form 5 Adventurers Champions Podium</div>
+        <div id="final-podium" class="podium-container"></div>
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Adventurer</th>
+              <th>Class</th>
+              <th>Stages</th>
+              <th>XP Score</th>
+            </tr>
+          </thead>
+          <tbody id="final-rank-body"></tbody>
+        </table>
+      </div>
+
+      <div style="text-align: center; margin-top: 22px;">
+        <button class="btn btn-adventure" style="max-width: 350px;" onclick="resetToHome()">Start New Adventure 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 20 Verified Form 5 Reading & Listening Tasks
+    const tasks = [
+      // --- READING STAGES (1 - 10) ---
+      {
+        id: 1,
+        skill: "Reading",
+        type: "Multiple Choice",
+        contextTitle: "School Co-Curricular Notice",
+        passage: "Co-Curricular Unit Notice: Due to heavy rain waterlogging the school field, today’s athletics training is cancelled. All track and field athletes must report to the indoor gymnasium at 3:30 PM for fitness conditioning instead.",
+        question: "What should school athletes do at 3:30 PM today?",
+        options: [
+          "Go home early because training is cancelled",
+          "Report to the indoor gymnasium for fitness conditioning",
+          "Help drain water from the school field"
+        ],
+        answerIndex: 1,
+        explanation: "Outdoor field training was cancelled, so athletes must report to the indoor gymnasium at 3:30 PM."
+      },
+      {
+        id: 2,
+        skill: "Reading",
+        type: "True / False",
+        contextTitle: "Family WhatsApp Message",
+        passage: "Dad: \"Aiman, I’m stuck in traffic near the toll plaza and will reach home around 7:30 PM. Please remind your sister to warm up the chicken curry in the fridge before I arrive.\"",
+        question: "Statement: Dad wants Aiman’s sister to eat all the chicken curry before 7:30 PM.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Dad asked Aiman to remind his sister to WARM UP the chicken curry before he arrives, not eat it all."
+      },
+      {
+        id: 3,
+        skill: "Reading",
+        type: "Multiple Choice",
+        contextTitle: "Bookstore Membership Promo",
+        passage: "ReadMore Rewards: Spend RM50 or more in a single receipt to enjoy an instant 15% discount on SPM reference books. Not valid on clearance items or stationery.",
+        question: "Which purchase gets the 15% discount?",
+        options: [
+          "RM60 worth of SPM Biology and English reference books",
+          "RM55 worth of pens, highlighters, and notebooks",
+          "RM40 worth of SPM reference books"
+        ],
+        answerIndex: 0,
+        explanation: "It meets the RM50 minimum spend and applies to SPM reference books (stationery is excluded)."
+      },
+      {
+        id: 4,
+        skill: "Reading",
+        type: "True / False",
+        contextTitle: "Public Bus Etiquette Poster",
+        passage: "Commuter Reminder: Priority seats near the front doors are reserved for elderly passengers, pregnant women, and people with disabilities. Please give up your seat when someone in need boards.",
+        question: "Statement: Healthy teenagers may sit in priority seats permanently even when elderly passengers are standing.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Passengers must give up priority seats whenever elderly, pregnant, or disabled passengers board."
+      },
+      {
+        id: 5,
+        skill: "Reading",
+        type: "Multiple Choice",
+        contextTitle: "Clinic Operating Hours",
+        passage: "Taman Harmoni Clinic: Open Monday to Friday from 8:30 AM to 9:00 PM (closed for lunch from 1:00 PM to 2:00 PM). Saturday hours are 9:00 AM to 1:00 PM. Closed on Sundays.",
+        question: "At which time is the clinic open to treat patients?",
+        options: [
+          "Wednesday at 1:30 PM",
+          "Saturday at 11:15 AM",
+          "Sunday at 10:00 AM"
+        ],
+        answerIndex: 1,
+        explanation: "Saturday hours are 9:00 AM to 1:00 PM. Wednesday at 1:30 PM is lunch break, and Sunday is closed."
+      },
+      {
+        id: 6,
+        skill: "Reading",
+        type: "True / False",
+        contextTitle: "E-Commerce Return Policy",
+        passage: "Online Store Policy: Items may be returned within 7 days of delivery for a full refund, provided the original tags are still attached and the item is unwashed.",
+        question: "Statement: A buyer can get a full refund after washing a shirt and removing its tags.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Returned items must be unwashed with original tags still attached."
+      },
+      {
+        id: 7,
+        skill: "Reading",
+        type: "Multiple Choice",
+        contextTitle: "Community Blood Donation Drive",
+        passage: "Youth Red Crescent Drive: Donors must be at least 17 years old (with parental consent if under 18), weigh 45 kg or more, and have slept at least 5 hours the night before.",
+        question: "Who is eligible to donate blood at this event?",
+        options: [
+          "A 16-year-old student weighing 50 kg with parental consent",
+          "A 17-year-old student weighing 48 kg with signed parental consent and 7 hours of sleep",
+          "An 18-year-old student weighing 42 kg who slept 6 hours"
+        ],
+        answerIndex: 1,
+        explanation: "The donor meets the minimum age (17), weight (45+ kg), sleep (5+ hours), and parental consent rules."
+      },
+      {
+        id: 8,
+        skill: "Reading",
+        type: "True / False",
+        contextTitle: "School Computer Lab Rules",
+        passage: "ICT Lab Notice: Save your work onto your personal USB drive or cloud storage before logging off. All files saved on the desktop are automatically deleted every evening.",
+        question: "Statement: Files left on the computer desktop will still be there the next morning.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Desktop files are automatically deleted every evening."
+      },
+      {
+        id: 9,
+        skill: "Reading",
+        type: "Multiple Choice",
+        contextTitle: "Utility Bill Reminder",
+        passage: "Electricity Bill Alert: Your monthly bill of RM84.60 is due on 20 October. Pay via auto-debit or online banking before the due date to avoid a RM10 late payment charge.",
+        question: "How much will the customer pay in total if they settle the bill on 25 October?",
+        options: [
+          "RM74.60",
+          "RM84.60",
+          "RM94.60"
+        ],
+        answerIndex: 2,
+        explanation: "Paying after 20 October adds a RM10 late charge (RM84.60 + RM10.00 = RM94.60)."
+      },
+      {
+        id: 10,
+        skill: "Reading",
+        type: "True / False",
+        contextTitle: "Food Storage Label",
+        passage: "Fresh Mango Yogurt Drink: Keep refrigerated below 4°C at all times. Once opened, consume within 3 days. Shake well before drinking.",
+        question: "Statement: After opening the bottle, the drink stays fresh for up to three days in the fridge.",
+        options: ["True", "False"],
+        answerIndex: 0,
+        explanation: "True — The label instructs to keep it refrigerated and consume within 3 days once opened."
+      },
+
+      // --- LISTENING STAGES (11 - 20) ---
+      {
+        id: 11,
+        skill: "Listening",
+        type: "Multiple Choice",
+        contextTitle: "Airport Boarding Announcement",
+        voiceLabel: "👩 Female Airport Announcer",
+        segments: [
+          { gender: "female", text: "Good afternoon passengers on Flight MH142 to Penang. Boarding will begin in 15 minutes at Gate B4. Families with young children and passengers needing assistance are invited to board first." }
+        ],
+        transcript: "Announcer (Woman): \"Good afternoon passengers on Flight MH142 to Penang. Boarding will begin in 15 minutes at Gate B4. Families with young children and passengers needing assistance are invited to board first.\"",
+        question: "Who will board Flight MH142 first?",
+        options: [
+          "Passengers seated in the back rows",
+          "Families with young children and passengers needing assistance",
+          "Business class passengers only"
+        ],
+        answerIndex: 1,
+        explanation: "The announcement specifically invites families with young children and passengers needing assistance to board first."
+      },
+      {
+        id: 12,
+        skill: "Listening",
+        type: "True / False",
+        contextTitle: "Father & Daughter Conversation",
+        voiceLabel: "👨 Dad & 👧 Nadia (Male + Female)",
+        segments: [
+          { gender: "male", text: "Nadia, did you remember to lock the back door before coming upstairs?" },
+          { gender: "female", text: "Oh, I checked the front gate, Dad, but I forgot the back door. Let me go down and lock it now." }
+        ],
+        transcript: "Dad (Man): \"Nadia, did you remember to lock the back door before coming upstairs?\" | Nadia (Girl): \"Oh, I checked the front gate, Dad, but I forgot the back door. Let me go down and lock it now.\"",
+        question: "Statement: Nadia had already locked both the front gate and the back door.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Nadia checked the front gate, but admitted she forgot to lock the back door."
+      },
+      {
+        id: 13,
+        skill: "Listening",
+        type: "Multiple Choice",
+        contextTitle: "Pharmacy Counter",
+        voiceLabel: "👩 Pharmacist & 👦 Male Student",
+        segments: [
+          { gender: "female", text: "Take one tablet after breakfast and one after dinner for five days." },
+          { gender: "male", text: "Should I stop taking them once my sore throat feels better?" },
+          { gender: "female", text: "No, make sure you finish the full five-day course." }
+        ],
+        transcript: "Pharmacist (Woman): \"Take one tablet after breakfast and one after dinner for five days.\" | Student (Boy): \"Should I stop taking them once my sore throat feels better?\" | Pharmacist: \"No, make sure you finish the full five-day course.\"",
+        question: "How many tablets will the student take in total over the five days?",
+        options: [
+          "5 tablets",
+          "10 tablets",
+          "15 tablets"
+        ],
+        answerIndex: 1,
+        explanation: "Two tablets per day (after breakfast and dinner) for 5 days equals 10 tablets."
+      },
+      {
+        id: 14,
+        skill: "Listening",
+        type: "True / False",
+        contextTitle: "School Hall Announcement",
+        voiceLabel: "👦 Male Prefect Announcer",
+        segments: [
+          { gender: "male", text: "Attention all Form 5 students. Year-end textbook returns will take place tomorrow morning at the SPBT room. Please ensure your name is written on the inside cover and any torn pages are taped neatly." }
+        ],
+        transcript: "Prefect (Boy): \"Attention all Form 5 students. Year-end textbook returns will take place tomorrow morning at the SPBT room. Please ensure your name is written on the inside cover and any torn pages are taped neatly.\"",
+        question: "Statement: Students must repair torn pages with tape before returning their textbooks tomorrow.",
+        options: ["True", "False"],
+        answerIndex: 0,
+        explanation: "True — The announcement reminds students to tape any torn pages neatly before returning the books."
+      },
+      {
+        id: 15,
+        skill: "Listening",
+        type: "Multiple Choice",
+        contextTitle: "Ordering Food by Phone",
+        voiceLabel: "👨 Pizza Staff & 👧 Girl Customer",
+        segments: [
+          { gender: "male", text: "Golden Crust Pizza, how can I help?" },
+          { gender: "female", text: "Hi, I’d like to order one large pepperoni pizza for delivery to Jalan Anggerik." },
+          { gender: "male", text: "Delivery takes about 40 minutes right now, or 15 minutes if you pick it up." },
+          { gender: "female", text: "I’ll pick it up myself, thanks!" }
+        ],
+        transcript: "Staff (Man): \"Golden Crust Pizza, how can I help?\" | Girl: \"Hi, I’d like to order one large pepperoni pizza for delivery to Jalan Anggerik.\" | Staff: \"Delivery takes about 40 minutes right now, or 15 minutes if you pick it up.\" | Girl: \"I’ll pick it up myself, thanks!\"",
+        question: "How long will it take for the girl to get her pizza?",
+        options: [
+          "15 minutes",
+          "30 minutes",
+          "40 minutes"
+        ],
+        answerIndex: 0,
+        explanation: "She chose to pick it up herself, which takes 15 minutes instead of 40 minutes for delivery."
+      },
+      {
+        id: 16,
+        skill: "Listening",
+        type: "True / False",
+        contextTitle: "Group Project Discussion",
+        voiceLabel: "👧 Farah & 👦 Lim (Girl + Boy)",
+        segments: [
+          { gender: "female", text: "I’ve finished designing the slides for our Geography presentation." },
+          { gender: "male", text: "Great! I’ll print the cue cards tonight so we can rehearse during tomorrow’s free period." }
+        ],
+        transcript: "Farah (Girl): \"I’ve finished designing the slides for our Geography presentation.\" | Lim (Boy): \"Great! I’ll print the cue cards tonight so we can rehearse during tomorrow’s free period.\"",
+        question: "Statement: Lim is going to design the presentation slides tonight.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Farah has already finished the slides; Lim is going to print the cue cards."
+      },
+      {
+        id: 17,
+        skill: "Listening",
+        type: "Multiple Choice",
+        contextTitle: "Radio Weather Forecast",
+        voiceLabel: "👨 Male Radio Presenter",
+        segments: [
+          { gender: "male", text: "Expect bright sunshine across Johor Bahru this morning with temperatures reaching 33 degrees. However, scattered showers are forecast by late afternoon, so outdoor events should wrap up before 4:00 PM." }
+        ],
+        transcript: "Presenter (Man): \"Expect bright sunshine across Johor Bahru this morning with temperatures reaching 33 degrees. However, scattered showers are forecast by late afternoon, so outdoor events should wrap up before 4:00 PM.\"",
+        question: "When is rain expected to fall?",
+        options: [
+          "Early morning",
+          "Around noon",
+          "Late afternoon"
+        ],
+        answerIndex: 2,
+        explanation: "The radio presenter forecasts scattered showers by late afternoon."
+      },
+      {
+        id: 18,
+        skill: "Listening",
+        type: "True / False",
+        contextTitle: "Sports Shop Customer Service",
+        voiceLabel: "👦 Boy Customer & 👩 Female Staff",
+        segments: [
+          { gender: "male", text: "Hi, do you have these running shoes in size 9?" },
+          { gender: "female", text: "Let me check our stockroom. We’re sold out of size 9 in blue, but we do have size 9 in black and grey." }
+        ],
+        transcript: "Boy: \"Hi, do you have these running shoes in size 9?\" | Assistant (Woman): \"Let me check our stockroom... We’re sold out of size 9 in blue, but we do have size 9 in black and grey.\"",
+        question: "Statement: The shop has size 9 running shoes available in black and grey.",
+        options: ["True", "False"],
+        answerIndex: 0,
+        explanation: "True — Size 9 is sold out in blue, but available in black and grey."
+      },
+      {
+        id: 19,
+        skill: "Listening",
+        type: "Multiple Choice",
+        contextTitle: "Museum Audio Guide",
+        voiceLabel: "👩 Female Museum Guide",
+        segments: [
+          { gender: "female", text: "Welcome to the Heritage Gallery. Photography without flash is permitted in all exhibition halls, except in Room 3 where fragile historical manuscripts are displayed." }
+        ],
+        transcript: "Guide (Woman): \"Welcome to the Heritage Gallery. Photography without flash is permitted in all exhibition halls, except in Room 3 where fragile historical manuscripts are displayed.\"",
+        question: "What is the rule regarding photography in the museum?",
+        options: [
+          "Flash photography is allowed everywhere",
+          "No photos are allowed in Room 3, and flash is banned everywhere",
+          "Visitors may take flash photos in Room 3 only"
+        ],
+        answerIndex: 1,
+        explanation: "Non-flash photos are allowed in all halls except Room 3."
+      },
+      {
+        id: 20,
+        skill: "Listening",
+        type: "True / False",
+        contextTitle: "Sister & Brother Chores",
+        voiceLabel: "👧 Sister & 👦 Hakim (Girl + Boy)",
+        segments: [
+          { gender: "female", text: "Hakim, it’s your turn to take out the recycling bins tonight." },
+          { gender: "male", text: "I already took them out an hour ago! Now I’m just sweeping the porch." }
+        ],
+        transcript: "Sister (Girl): \"Hakim, it’s your turn to take out the recycling bins tonight.\" | Brother (Boy): \"I already took them out an hour ago! Now I’m just sweeping the porch.\"",
+        question: "Statement: Hakim still needs to take out the recycling bins tonight.",
+        options: ["True", "False"],
+        answerIndex: 1,
+        explanation: "False — Hakim already took the recycling bins out an hour ago and is currently sweeping the porch."
+      }
+    ];
+
+    // Pre-populated Excited Form 5 Adventurers
+    const defaultLeaderboard = [
+      { name: "Nadia_Quest", studentClass: "5 Amanah", solved: 19, score: 1850 },
+      { name: "Hakim_Ranger", studentClass: "5 Bestari", solved: 18, score: 1700 },
+      { name: "Farah_Scout", studentClass: "5 Cekal", solved: 17, score: 1600 },
+      { name: "Lim_Pathfinder", studentClass: "5 Dedikasi", solved: 15, score: 1400 },
+      { name: "Aiman_Explorer", studentClass: "5 Bestari", solved: 14, score: 1300 }
+    ];
+
+    let leaderboard = JSON.parse(localStorage.getItem("f5_levelup_adventure_v1")) || [...defaultLeaderboard];
+    let currentUser = "";
+    let currentClass = "";
+    let currentIndex = 0;
+    let attemptsLeft = 2;
+    let score = 0;
+    let solvedCount = 0;
+    let taskResolved = false;
+    let stageHistory = []; // "ok" or "fail"
+    let currentLevel = 1;
+    let speechRate = 1.0;
+    let availableVoices = [];
+
+    function getLevelInfo(xp) {
+      if (xp >= 1600) return { level: 5, title: "Grand Legend", icon: "👑" };
+      if (xp >= 1200) return { level: 4, title: "Quest Ranger", icon: "⚔️" };
+      if (xp >= 800)  return { level: 3, title: "Town Pathfinder", icon: "🛡️" };
+      if (xp >= 400)  return { level: 2, title: "Street Scout", icon: "🧭" };
+      return { level: 1, title: "Novice Explorer", icon: "🌱" };
+    }
+
+    function triggerLevelUpToast(lvlInfo) {
+      const toast = document.getElementById("levelup-toast");
+      document.getElementById("levelup-text").textContent = `${lvlInfo.icon} LEVEL UP! Reached Lv.${lvlInfo.level} ${lvlInfo.title}!`;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function toggleCustomClass() {
+      const sel = document.getElementById("class-select").value;
+      document.getElementById("custom-class-group").style.display = sel === "CUSTOM" ? "flex" : "none";
+    }
+
+    // SpeechSynthesis Voice Setup
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickVoice(gender) {
+      if (!availableVoices.length) loadVoices();
+      const enVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const pool = enVoices.length ? enVoices : availableVoices;
+
+      if (gender === "male") {
+        return (
+          pool.find(v => /david|mark|daniel|george|james|guy|male|ryan|alex|fred/i.test(v.name)) ||
+          pool[0] ||
+          null
+        );
+      } else {
+        return (
+          pool.find(v => /zira|hazel|susan|samantha|victoria|karen|aria|jenny|female|fiona|moira|tessa/i.test(v.name)) ||
+          pool[pool.length - 1] ||
+          null
+        );
+      }
+    }
+
+    function stopAudio() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const playBtn = document.getElementById("play-audio-btn");
+      const wave = document.getElementById("audio-waveform");
+      if (playBtn) playBtn.innerHTML = "🔊 Play Audio";
+      if (wave) wave.classList.remove("playing");
+    }
+
+    function playTaskAudio() {
+      const task = tasks[currentIndex];
+      if (!task || task.skill !== "Listening") return;
+
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("transcript-box").classList.add("visible");
+        return;
+      }
+
+      stopAudio();
+      const playBtn = document.getElementById("play-audio-btn");
+      const wave = document.getElementById("audio-waveform");
+      playBtn.innerHTML = "🔈 Playing...";
+      wave.classList.add("playing");
+
+      let segIndex = 0;
+      function speakNext() {
+        if (segIndex >= task.segments.length) {
+          playBtn.innerHTML = "🔁 Replay Audio";
+          wave.classList.remove("playing");
+          return;
+        }
+        const seg = task.segments[segIndex];
+        const utter = new SpeechSynthesisUtterance(seg.text);
+        const chosenVoice = pickVoice(seg.gender);
+        if (chosenVoice) utter.voice = chosenVoice;
+        utter.pitch = seg.gender === "male" ? 0.92 : 1.1;
+        utter.rate = speechRate;
+
+        utter.onend = () => {
+          segIndex++;
+          speakNext();
+        };
+        utter.onerror = () => {
+          playBtn.innerHTML = "🔊 Play Audio";
+          wave.classList.remove("playing");
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNext();
+    }
+
+    function toggleAudioSpeed() {
+      speechRate = speechRate === 1.0 ? 0.82 : 1.0;
+      document.getElementById("speed-btn").textContent = speechRate === 1.0 ? "1.0x" : "0.82x";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderPodiumLeaderboard(podiumId, tbodyId, highlightName = "", highlightClass = "") {
+      const sorted = [...leaderboard].sort((a, b) => b.score - a.score);
+      const podiumEl = document.getElementById(podiumId);
+      const tbodyEl = document.getElementById(tbodyId);
+
+      const podiumOrder = [
+        { rank: 2, entry: sorted[1], cls: "podium-2", icon: "🥈" },
+        { rank: 1, entry: sorted[0], cls: "podium-1", icon: "👑" },
+        { rank: 3, entry: sorted[2], cls: "podium-3", icon: "🥉" }
+      ];
+
+      podiumEl.innerHTML = "";
+      podiumOrder.forEach(slot => {
+        if (!slot.entry) return;
+        const isYou =
+          highlightName &&
+          slot.entry.name.toLowerCase() === highlightName.toLowerCase() &&
+          slot.entry.studentClass.toLowerCase() === highlightClass.toLowerCase();
+
+        const div = document.createElement("div");
+        div.className = `podium-slot ${slot.cls}`;
+        div.innerHTML = `
+          ${isYou ? `<span class="podium-you-tag">YOU ⚔️</span>` : ""}
+          <div class="podium-avatar">${slot.icon}</div>
+          <div class="podium-name" title="${escapeHtml(slot.entry.name)}">${escapeHtml(slot.entry.name)}</div>
+          <div class="podium-class">${escapeHtml(slot.entry.studentClass)}</div>
+          <div class="podium-score">${slot.entry.score} XP</div>
+          <div class="podium-block">#${slot.rank}</div>
+        `;
+        podiumEl.appendChild(div);
+      });
+
+      tbodyEl.innerHTML = "";
+      sorted.slice(0, 10).forEach((entry, idx) => {
+        const isYou =
+          highlightName &&
+          entry.name.toLowerCase() === highlightName.toLowerCase() &&
+          entry.studentClass.toLowerCase() === highlightClass.toLowerCase();
+        const lvl = getLevelInfo(entry.score);
+        const rankIcon = idx === 0 ? "🥇 #1" : idx === 1 ? "🥈 #2" : idx === 2 ? "🥉 #3" : `#${idx + 1}`;
+        const tr = document.createElement("tr");
+        if (isYou) tr.classList.add("highlight-row");
+        tr.innerHTML = `
+          <td>${rankIcon}</td>
+          <td>${escapeHtml(entry.name)} ${isYou ? "⭐" : ""}</td>
+          <td><span class="badge badge-indigo" style="padding: 2px 9px; font-size: 0.78rem;">${escapeHtml(entry.studentClass)}</span></td>
+          <td>Lv.${lvl.level} (${entry.solved}/20)</td>
+          <td><strong>${entry.score} XP</strong></td>
+        `;
+        tbodyEl.appendChild(tr);
+      });
+    }
+
+    function renderStageMap() {
+      const container = document.getElementById("stage-nodes");
+      container.innerHTML = "";
+      for (let i = 0; i < tasks.length; i++) {
+        const dot = document.createElement("div");
+        dot.className = "node-dot";
+        if (i < stageHistory.length) {
+          dot.classList.add(stageHistory[i] === "ok" ? "done-ok" : "done-fail");
+        } else if (i === currentIndex) {
+          dot.classList.add("current");
+        }
+        container.appendChild(dot);
+      }
+    }
+
+    function updateLevelHUD(checkLevelUp = false) {
+      const lvlInfo = getLevelInfo(score);
+      document.getElementById("hud-level-num").textContent = `Lv.${lvlInfo.level}`;
+      document.getElementById("hud-level-title").textContent = `${lvlInfo.icon} ${lvlInfo.title}`;
+      document.getElementById("hud-score").textContent = `${score} XP`;
+
+      if (checkLevelUp && lvlInfo.level > currentLevel) {
+        currentLevel = lvlInfo.level;
+        triggerLevelUpToast(lvlInfo);
+      }
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    function startGame() {
+      const nameVal = document.getElementById("username-input").value.trim();
+      const classSelect = document.getElementById("class-select").value;
+      const customClassVal = document.getElementById("custom-class-input").value.trim();
+
+      if (!nameVal) {
+        alert("Enter your Adventurer Username first!");
+        document.getElementById("username-input").focus();
+        return;
+      }
+
+      const finalClass = classSelect === "CUSTOM" ? customClassVal : classSelect;
+      if (!finalClass) {
+        alert("Enter your Form 5 class name!");
+        document.getElementById("custom-class-input").focus();
+        return;
+      }
+
+      currentUser = nameVal;
+      currentClass = finalClass;
+      currentIndex = 0;
+      score = 0;
+      solvedCount = 0;
+      stageHistory = [];
+      currentLevel = 1;
+
+      document.getElementById("player-identity-badge").textContent = `🛡️ ${currentUser} • ${currentClass}`;
+      updateLevelHUD(false);
+      showScreen("game-screen");
+      loadTask();
+    }
+
+    function loadTask() {
+      stopAudio();
+      const task = tasks[currentIndex];
+      attemptsLeft = 2;
+      taskResolved = false;
+
+      const skillBadge = document.getElementById("skill-badge");
+      if (task.skill === "Reading") {
+        skillBadge.className = "badge badge-indigo";
+        skillBadge.textContent = "📖 Reading Stage";
+      } else {
+        skillBadge.className = "badge badge-emerald";
+        skillBadge.textContent = "🎧 Listening Stage";
+      }
+      document.getElementById("type-badge").textContent = task.type;
+
+      updateAttemptsHUD();
+      document.getElementById("stage-counter").textContent = `Stage ${currentIndex + 1} / ${tasks.length}`;
+      document.getElementById("stage-zone-label").textContent =
+        currentIndex < 10 ? "🗺️ Zone 1: Reading Trail (Stages 1–10)" : "🗺️ Zone 2: Listening Arena (Stages 11–20)";
+      renderStageMap();
+
+      const stimBox = document.getElementById("stimulus-box");
+      const readingBox = document.getElementById("reading-container");
+      const listeningBox = document.getElementById("listening-container");
+      const transcriptBox = document.getElementById("transcript-box");
+
+      document.getElementById("stimulus-title").textContent =
+        task.skill === "Reading" ? `📜 ${task.contextTitle}` : `🎧 ${task.contextTitle}`;
+
+      if (task.skill === "Reading") {
+        stimBox.classList.remove("listening-stage");
+        readingBox.style.display = "block";
+        listeningBox.style.display = "none";
+        readingBox.textContent = task.passage;
+      } else {
+        stimBox.classList.add("listening-stage");
+        readingBox.style.display = "none";
+        listeningBox.style.display = "flex";
+        document.getElementById("voice-cast-label").textContent = task.voiceLabel;
+        transcriptBox.textContent = task.transcript;
+        transcriptBox.classList.remove("visible");
+        setTimeout(() => playTaskAudio(), 350);
+      }
+
+      document.getElementById("question-text").textContent = `Stage ${task.id}. ${task.question}`;
+      const optionsGrid = document.getElementById("options-grid");
+      optionsGrid.innerHTML = "";
+
+      task.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.id = `opt-btn-${idx}`;
+        btn.innerHTML = `<span>${escapeHtml(optText)}</span><span class="opt-status"></span>`;
+        btn.onclick = () => handleAnswer(idx);
+        optionsGrid.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedback-banner");
+      fb.className = "feedback-banner";
+      fb.innerHTML = "";
+      document.getElementById("next-btn").style.display = "none";
+    }
+
+    function updateAttemptsHUD() {
+      const hearts = attemptsLeft === 2 ? "❤️❤️ (2)" : attemptsLeft === 1 ? "❤️🤍 (1)" : "🤍🤍 (0)";
+      document.getElementById("hud-attempts").textContent = hearts;
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (taskResolved) return;
+
+      const task = tasks[currentIndex];
+      const clickedBtn = document.getElementById(`opt-btn-${selectedIndex}`);
+      const fb = document.getElementById("feedback-banner");
+
+      if (selectedIndex === task.answerIndex) {
+        taskResolved = true;
+        const xpEarned = attemptsLeft === 2 ? 100 : 50;
+        score += xpEarned;
+        solvedCount++;
+        stageHistory.push("ok");
+
+        clickedBtn.classList.add("correct-answer");
+        clickedBtn.querySelector(".opt-status").textContent = "✅";
+        disableAllOptions();
+        renderStageMap();
+        updateLevelHUD(true);
+
+        fb.className = "feedback-banner feedback-correct show";
+        fb.innerHTML = `<strong>⚔️ Stage Cleared! (+${xpEarned} XP)</strong><br>${escapeHtml(task.explanation)}`;
+
+        if (task.skill === "Listening") {
+          document.getElementById("transcript-box").classList.add("visible");
+        }
+        unlockNextButton();
+      } else {
+        attemptsLeft--;
+        updateAttemptsHUD();
+
+        clickedBtn.classList.add("wrong-attempt");
+        clickedBtn.disabled = true;
+        clickedBtn.querySelector(".opt-status").textContent = "❌";
+
+        if (attemptsLeft === 1) {
+          fb.className = "feedback-banner feedback-retry show";
+          fb.innerHTML = `<strong>⚠️ Shield Hit! 1 attempt remaining.</strong><br>Examine the clue carefully and strike again before advancing!`;
+        } else {
+          taskResolved = true;
+          stageHistory.push("fail");
+          disableAllOptions();
+          renderStageMap();
+
+          const rightBtn = document.getElementById(`opt-btn-${task.answerIndex}`);
+          rightBtn.classList.add("correct-answer");
+          rightBtn.querySelector(".opt-status").textContent = "✅";
+
+          fb.className = "feedback-banner feedback-wrong show";
+          fb.innerHTML = `<strong>💥 Out of Attempts! (0 XP)</strong><br><strong>Correct Answer:</strong> ${escapeHtml(task.options[task.answerIndex])}<br>${escapeHtml(task.explanation)}`;
+
+          if (task.skill === "Listening") {
+            document.getElementById("transcript-box").classList.add("visible");
+          }
+          unlockNextButton();
+        }
+      }
+    }
+
+    function disableAllOptions() {
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.disabled = true;
+      });
+    }
+
+    function unlockNextButton() {
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent =
+        currentIndex === tasks.length - 1 ? "Complete Quest & Claim Podium Rank 🏆" : "Advance to Next Stage ⚔️➡️";
+    }
+
+    function nextTask() {
+      stopAudio();
+      if (currentIndex < tasks.length - 1) {
+        currentIndex++;
+        loadTask();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const existingIdx = leaderboard.findIndex(
+        p =>
+          p.name.toLowerCase() === currentUser.toLowerCase() &&
+          p.studentClass.toLowerCase() === currentClass.toLowerCase()
+      );
+
+      if (existingIdx > -1) {
+        if (score >= leaderboard[existingIdx].score) {
+          leaderboard[existingIdx] = {
+            name: currentUser,
+            studentClass: currentClass,
+            solved: solvedCount,
+            score
+          };
+        }
+      } else {
+        leaderboard.push({
+          name: currentUser,
+          studentClass: currentClass,
+          solved: solvedCount,
+          score
+        });
+      }
+
+      localStorage.setItem("f5_levelup_adventure_v1", JSON.stringify(leaderboard));
+
+      const sorted = [...leaderboard].sort((a, b) => b.score - a.score);
+      const rank =
+        sorted.findIndex(
+          p =>
+            p.name.toLowerCase() === currentUser.toLowerCase() &&
+            p.studentClass.toLowerCase() === currentClass.toLowerCase()
+        ) + 1;
+
+      const finalLvl = getLevelInfo(score);
+      document.getElementById("result-headline").textContent = `Quest Conquered, ${currentUser} (${currentClass})!`;
+      document.getElementById("result-subtext").textContent =
+        rank <= 3
+          ? `Victory! You climbed onto the Top 3 Champions Podium at Rank #${rank}!`
+          : `You finished at Rank #${rank} out of ${sorted.length} Form 5 adventurers.`;
+
+      document.getElementById("final-score").textContent = `${score} XP`;
+      document.getElementById("final-level").textContent = `Lv.${finalLvl.level} ${finalLvl.icon}`;
+      document.getElementById("final-rank-title").textContent = finalLvl.title;
+      document.getElementById("final-rank").textContent = `#${rank}`;
+
+      renderPodiumLeaderboard("final-podium", "final-rank-body", currentUser, currentClass);
+      showScreen("result-screen");
+    }
+
+    function resetToHome() {
+      stopAudio();
+      document.getElementById("username-input").value = "";
+      renderPodiumLeaderboard("start-podium", "start-rank-body");
+      showScreen("start-screen");
+    }
+
+    renderPodiumLeaderboard("start-podium", "start-rank-body");
+  </script>
+</body>
+</html>
